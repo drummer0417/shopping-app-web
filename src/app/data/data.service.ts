@@ -16,6 +16,7 @@ import { User } from '../auth/user.model';
 import { Auth, authState } from '@angular/fire/auth';
 import { Article, Category, OrderedArticle, Shop } from './model';
 import { Observable, of, switchMap, filter } from 'rxjs';
+import { L } from '@angular/cdk/keycodes';
 
 const DESC = 1;
 const ASC = -1;
@@ -70,7 +71,7 @@ export class DataService {
         if (user.firebaseUID === this.auth.currentUser?.uid) {
           this.queryUser = user.id;
           this.fetchArticles();
-          this.fetchCategorien();
+          this.fetchCategories();
           this.fetchShops();
           this.fetchOrderedArticles();
         }
@@ -94,12 +95,7 @@ export class DataService {
       });
       this.articles.set(this.sortArticles(articles));
       this.articlesFetched.set(true);
-      this.allDataFetched.set(
-        this.allCategories() &&
-          this.categoriesFetched() &&
-          this.shopsFetched() &&
-          this.categoriesFetched(),
-      );
+      this.allDataFetched.set(this.allCategories() && this.categoriesFetched() && this.shopsFetched() && this.categoriesFetched());
       this.articles().forEach((article) => {
         if (!article.category.id) {
           console.log(article);
@@ -111,20 +107,13 @@ export class DataService {
     }
   }
 
-  private fetchCategorien(): void {
+  private fetchCategories(): void {
     const categoryRef = collection(this.firestore, 'Users', this.queryUser, 'Categories');
-    (collectionData(categoryRef, { idField: 'id' }) as Observable<Category[]>).subscribe(
-      (categories) => {
-        this.categories.set(categories);
-        this.categoriesFetched.set(true);
-        this.allDataFetched.set(
-          this.allCategories() &&
-            this.categoriesFetched() &&
-            this.shopsFetched() &&
-            this.categoriesFetched(),
-        );
-      },
-    );
+    (collectionData(categoryRef, { idField: 'id' }) as Observable<Category[]>).subscribe((categories) => {
+      this.categories.set(categories);
+      this.categoriesFetched.set(true);
+      this.allDataFetched.set(this.allCategories() && this.categoriesFetched() && this.shopsFetched() && this.categoriesFetched());
+    });
   }
 
   private fetchShops(): void {
@@ -134,12 +123,7 @@ export class DataService {
     (collectionData(shopRef, { idField: 'id' }) as Observable<Shop[]>).subscribe((shops) => {
       this.shops.set(shops);
       this.shopsFetched.set(true);
-      this.allDataFetched.set(
-        this.allCategories() &&
-          this.categoriesFetched() &&
-          this.shopsFetched() &&
-          this.categoriesFetched(),
-      );
+      this.allDataFetched.set(this.allCategories() && this.categoriesFetched() && this.shopsFetched() && this.categoriesFetched());
     });
   }
 
@@ -149,22 +133,14 @@ export class DataService {
     collectionData(shopRef, { idField: 'id' }).subscribe((orderedArticles: any) => {
       this.orderedArticles.set(orderedArticles);
       this.orderedArticlesFetched.set(true);
-      this.allDataFetched.set(
-        this.allCategories() &&
-          this.categoriesFetched() &&
-          this.shopsFetched() &&
-          this.categoriesFetched(),
-      );
+      this.allDataFetched.set(this.allCategories() && this.categoriesFetched() && this.shopsFetched() && this.categoriesFetched());
     });
   }
 
   categoryExists(category: Category): boolean {
     var exists = false;
     this.categories().forEach((c) => {
-      if (
-        c.description.toUpperCase() === category.description.toUpperCase() ||
-        c.location === category.location
-      ) {
+      if (c.description.toUpperCase() === category.description.toUpperCase() || c.location === category.location) {
         exists = true;
       }
     });
@@ -240,10 +216,7 @@ export class DataService {
   }
 
   async updatePickedOrderedArticle(article: Article) {
-    const docRef = doc(
-      this.firestore,
-      'Users/' + this.queryUser + '/OrderedArticles/' + article.id,
-    );
+    const docRef = doc(this.firestore, 'Users/' + this.queryUser + '/OrderedArticles/' + article.id);
     await updateDoc(docRef, { picked: article.picked })
       .then((result) => {})
       .catch((error) => {
@@ -287,9 +260,7 @@ export class DataService {
     const all: Article[] = this.allArticles();
     const ordered: OrderedArticle[] = this.orderedArticles();
 
-    const orderedMap = new Map(
-      ordered.map((orderedArticle) => [orderedArticle.id, orderedArticle]),
-    );
+    const orderedMap = new Map(ordered.map((orderedArticle) => [orderedArticle.id, orderedArticle]));
 
     return all.map((all) => {
       const orderedArticle = orderedMap.get(all.id);
@@ -340,10 +311,8 @@ export class DataService {
       updatedArticle.description = this.toUppercase(updatedArticle.description);
       updatedArticle.brand = this.toUppercase(updatedArticle.brand);
       updatedArticle.dateModified = new Timestamp(new Date().getTime() / 1000, 0);
-      const docRef = doc(
-        this.firestore,
-        'Users/' + this.queryUser + '/Articles/' + updatedArticle.id,
-      );
+
+      const docRef = doc(this.firestore, 'Users/' + this.queryUser + '/Articles/' + updatedArticle.id);
 
       await updateDoc(docRef, {
         brand: updatedArticle.brand,
@@ -367,58 +336,53 @@ export class DataService {
     try {
       updatedCategory.description = this.toUppercase(updatedCategory.description);
       updatedCategory.dateModified = new Timestamp(new Date().getTime() / 1000, 0);
-      console.log(updatedCategory);
-
-      const docRef = doc(
-        this.firestore,
-        'Users/' + this.queryUser + '/Categories/' + updatedCategory.id,
-      );
-      await updateDoc(docRef, {
-        description: updatedCategory.description,
-        dateModified: updatedCategory.dateModified,
-        location: updatedCategory.location,
-      });
 
       // find all articles which use this category
       const articlesToUpdate: Article[] = [];
       this.allArticles().forEach((article: Article) => {
         if (article.category.id === updatedCategory.id) {
-          console.log('update article: ' + article.description);
           article.category = updatedCategory;
           articlesToUpdate.push(article);
         }
       });
-      this.executeArticleBatchUpdate(articlesToUpdate);
+      this.runCategoryArticleBatchUpdate(articlesToUpdate, updatedCategory);
     } catch (error) {
       console.error('Error updating document: ', error);
     }
     return null;
   }
 
-  async executeArticleBatchUpdate(articles: Article[]) {
-    // 1. Initialiseer de batch
+  private async runCategoryArticleBatchUpdate(articlesToUpdate: Article[], updatedCategory: Category) {
     const batch = writeBatch(this.firestore);
 
-    // 2. Voeg update-, set- of delete-operaties toe
-    articles.forEach((article) => {
-      const docRef = doc(this.firestore, 'Users/' + this.queryUser + '/Articles/' + article.id);
-      batch.update(docRef, {
-        category: article.category,
+    // update categorie
+    const categoryRef = doc(this.firestore, 'Users/' + this.queryUser + '/Categories/' + updatedCategory.id);
+    batch.update(categoryRef, {
+      description: updatedCategory.description,
+      dateModified: updatedCategory.dateModified,
+      location: updatedCategory.location,
+    });
+
+    // update all related articles
+    articlesToUpdate.forEach((articleToUpdate) => {
+      const articleRef = doc(this.firestore, 'Users/' + this.queryUser + '/Articles/' + articleToUpdate.id);
+      batch.update(articleRef, {
+        category: articleToUpdate.category,
       });
     });
 
-    // 3. Voer alle operaties tegelijk uit (retourneert een Promise)
     await batch
       .commit()
       .catch((error) => console.log(error))
-      .finally(() => this.articles.set(this.sortArticles(this.articles())));
+      .finally(() => {
+        console.log('voor sort');
+        this.articles.set(this.sortArticles(this.articles()));
+      });
   }
 
   private updateArticlesSignal(updatedArticle: Article) {
     this.articles.update((currentArticles) => {
-      const updatedArticleList = currentArticles.map((article) =>
-        article.id === updatedArticle.id ? updatedArticle : article,
-      );
+      const updatedArticleList = currentArticles.map((article) => (article.id === updatedArticle.id ? updatedArticle : article));
       return this.sortArticles(updatedArticleList);
     });
   }
@@ -457,6 +421,7 @@ export class DataService {
   }
 
   private toUppercase(value: string): string {
+    value = value?.trim();
     if (!value || value.length === 0) {
       return value;
     }
@@ -490,15 +455,13 @@ export class DataService {
 
   private sortByLocatie(articles: Article[]): Article[] {
     const sorted = articles.sort((a, b) => {
-      const locA =
-        a.category && typeof a.category.location === 'number' ? a.category.location : null;
-      const locB =
-        b.category && typeof b.category.location === 'number' ? b.category.location : null;
+      const locA = a.category.location;
+      const locB = b.category.location;
 
       if (locA !== locB) {
-        if (locA === null) return 1; // a heeft geen locatie/category, dus b komt eerst
-        if (locB === null) return -1; // b heeft geen locatie/category, dus a komt eerst
-        return locA - locB; // Numerieke sortering (laag naar hoog)
+        if (locA === null) return 1;
+        if (locB === null) return -1;
+        return locA - locB;
       }
 
       const descA = (a.description || '').toUpperCase();
@@ -522,7 +485,6 @@ export class DataService {
         if (a.dateModified > b.dateModified) return -1 * order;
       }
       if (a.description < b.description) return 1;
-      if (a.description > b.description) return -1;
       if (a.description > b.description) return -1;
 
       return 0;

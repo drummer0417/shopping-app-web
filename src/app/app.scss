@@ -19,20 +19,31 @@
     right: 0;
 
     mat-sidenav {
-        @include mat.sidenav-overrides((container-shape: 0px));
+        @include mat.sidenav-overrides((container-shape: 0px,
+            ));
     }
 }
 
 .setting-list-item {
-    @include mat.list-overrides((list-item-two-line-container-height: 120px));
+    @include mat.list-overrides((list-item-two-line-container-height: 120px,
+        ));
 }
 
 .mainnav {
     width: 250px;
 }
 
+.sidenav-right {
+    width: 300px;
+    /* Pas hier de gewenste breedte aan */
+}
+
 .nav-top {
     margin-top: 70px;
+}
+
+.input-sortsequence {
+    width: 100%;
 }
 
 .spacer {

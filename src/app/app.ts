@@ -49,7 +49,7 @@ export class App {
   router = inject(Router);
   route = inject(ActivatedRoute);
   title = inject(Title);
-  sorteervolgorde = this.dataService.sortSequence;
+  sortsequence = this.dataService.sortSequence;
 
   constructor() {
     // this.sorteervolgorde = localStorage.getItem;

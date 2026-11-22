@@ -1,10 +1,11 @@
 header {
   align-content: center;
   text-align: center;
-  margin: 70px 8px 0px 0px;
+  margin: 70px 0px 0px 0px;
   height: 56px;
-  // background: #f88;
   justify-content: space-between;
+  // background: #f88;
+
 }
 
 main {
@@ -19,18 +20,13 @@ main {
   flex-direction: column;
   height: 100%;
   padding-left: 16px;
-  padding-right: 4px;
+  padding-right: 16px;
 }
 
 table {
   width: 98%;
   border-collapse: collapse;
 }
-
-// hr {
-//   width: 98%;
-//   align-items: start;
-// }
 
 .container {
   display: grid;

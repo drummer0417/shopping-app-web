@@ -10,7 +10,7 @@ html {
 html, body {
   height: 100%;
   /* Voorkomt pull-to-refresh  */
-  overscroll-behavior-y: contain;
+  overscroll-behavior-y: none;
 }
 
 body {

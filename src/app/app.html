@@ -14,9 +14,7 @@
       </mat-list-item>
       <mat-list-item>
         <mat-icon matListItemIcon>list_alt</mat-icon>
-        <a (click)="mainnav.close()" matListItemTitle routerLink="/boodschappenlijst"
-          >Lijstje maken</a
-        >
+        <a (click)="mainnav.close()" matListItemTitle routerLink="/boodschappenlijst">Lijstje maken</a>
       </mat-list-item>
       <mat-list-item>
         <mat-icon matListItemIcon>shopping_cart</mat-icon>
@@ -38,27 +36,20 @@
         <mat-icon matListItemIcon>logout</mat-icon>
         <a (click)="mainnav.close()" matListItemTitle routerLink="/logoff">Afmelden</a>
       </mat-list-item>
-      <!-- <mat-list-item>
-        <mat-icon matListItemIcon>logout</mat-icon>
-        <a (click)="mainnav.close()" matListItemTitle routerLink="/test">Test</a>
-      </mat-list-item> -->
     </mat-nav-list>
   </mat-sidenav>
-  <mat-sidenav #setting closed position="end">
+  <mat-sidenav class="sidenav-right" #setting closed position="end">
     <mat-toolbar class="toolbar">
       <span>Instellingen</span>
     </mat-toolbar>
 
-    <mat-list class="nav-top" class="nav-top" role="list">
+    <mat-list class="nav-top" role="list">
       <mat-list-item class="setting-list-item" role="listitem">
         <h4 matListItemTitle>Sorteervolgorde</h4>
         <div>
-          <mat-form-field>
+          <mat-form-field class="input-sortsequence">
             <mat-label>Sorteervolgorde</mat-label>
-            <mat-select
-              [(ngModel)]="sorteervolgorde"
-              (selectionChange)="dataService.setSortSequence($event.value)"
-            >
+            <mat-select [(ngModel)]="sortsequence" (selectionChange)="dataService.setSortSequence($event.value)">
               <mat-option value="LOCATIE">Locatie</mat-option>
               <mat-option value="WINKEL-AZ">Winkel A-Z</mat-option>
               <mat-option value="WINKEL-ZA">Winkel Z-A</mat-option>

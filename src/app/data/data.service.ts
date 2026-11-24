@@ -113,6 +113,7 @@ export class DataService {
       this.categories.set(categories);
       this.categoriesFetched.set(true);
       this.allDataFetched.set(this.allCategories() && this.categoriesFetched() && this.shopsFetched() && this.categoriesFetched());
+      console.log('# categories: ' + categories.length);
     });
   }
 
@@ -166,15 +167,11 @@ export class DataService {
   }
 
   getCategoriesSortedByLocation(): Category[] {
-    return this.allCategories().sort((a, b) => {
-      if (a.location < b.location) return -1;
-      if (a.location > b.location) return 1;
-      return 0;
-    });
+    return [...this.allCategories()].sort((a, b) => a.location - b.location);
   }
 
   getShopsSorted(): Shop[] {
-    return this.allShops().sort((a, b) => {
+    return [...this.allShops()].sort((a, b) => {
       if (a.name < b.name) return -1;
       if (a.name > b.name) return 1;
       return 0;
@@ -345,39 +342,11 @@ export class DataService {
           articlesToUpdate.push(article);
         }
       });
-      this.runCategoryArticleBatchUpdate(articlesToUpdate, updatedCategory);
+      this.updateCategoryAndArticles(articlesToUpdate, updatedCategory);
     } catch (error) {
       console.error('Error updating document: ', error);
     }
     return null;
-  }
-
-  private async runCategoryArticleBatchUpdate(articlesToUpdate: Article[], updatedCategory: Category) {
-    const batch = writeBatch(this.firestore);
-
-    // update categorie
-    const categoryRef = doc(this.firestore, 'Users/' + this.queryUser + '/Categories/' + updatedCategory.id);
-    batch.update(categoryRef, {
-      description: updatedCategory.description,
-      dateModified: updatedCategory.dateModified,
-      location: updatedCategory.location,
-    });
-
-    // update all related articles
-    articlesToUpdate.forEach((articleToUpdate) => {
-      const articleRef = doc(this.firestore, 'Users/' + this.queryUser + '/Articles/' + articleToUpdate.id);
-      batch.update(articleRef, {
-        category: articleToUpdate.category,
-      });
-    });
-
-    await batch
-      .commit()
-      .catch((error) => console.log(error))
-      .finally(() => {
-        console.log('voor sort');
-        this.articles.set(this.sortArticles(this.articles()));
-      });
   }
 
   private updateArticlesSignal(updatedArticle: Article) {
@@ -423,7 +392,7 @@ export class DataService {
   private toUppercase(value: string): string {
     value = value?.trim();
     if (!value || value.length === 0) {
-      return value;
+      return '';
     }
     return value[0].toUpperCase() + value.slice(1);
   }
@@ -507,5 +476,78 @@ export class DataService {
       return 0;
     });
     return sorted;
+  }
+
+  // private async runCategoryArticleBatchUpdate(articlesToUpdate: Article[], updatedCategory: Category) {
+  //   const CHUNK_SIZE = 500;
+  //   const batches = [];
+
+  //   const batch = writeBatch(this.firestore);
+
+  //   // update categorie
+  //   const categoryRef = doc(this.firestore, 'Users/' + this.queryUser + '/Categories/' + updatedCategory.id);
+  //   batch.update(categoryRef, {
+  //     description: updatedCategory.description,
+  //     dateModified: updatedCategory.dateModified,
+  //     location: updatedCategory.location,
+  //   });
+
+  //   // update all related articles
+  //   articlesToUpdate.forEach((articleToUpdate) => {
+  //     const articleRef = doc(this.firestore, 'Users/' + this.queryUser + '/Articles/' + articleToUpdate.id);
+  //     batch.update(articleRef, {
+  //       category: articleToUpdate.category,
+  //     });
+  //   });
+
+  //   await batch
+  //     .commit()
+  //     .catch((error) => console.log(error))
+  //     .finally(() => {
+  //       console.log('voor sort');
+  //       this.articles.set(this.sortArticles(this.articles()));
+  //     });
+  // }
+
+  private async updateCategoryAndArticles(articlesToUpdate: Article[], updatedCategory: Category) {
+    console.log(articlesToUpdate.length);
+    const CHUNK_SIZE: number = 500;
+    const firestore = this.firestore;
+
+    // 1. Eerste batch: 1 category + eerste CHUNK_SIZE - 1 articles
+    const firstBatch = writeBatch(firestore);
+    const categoryRef = doc(this.firestore, 'Users/' + this.queryUser + '/Categories/' + updatedCategory.id);
+    firstBatch.update(categoryRef, {
+      description: updatedCategory.description,
+      dateModified: updatedCategory.dateModified,
+      location: updatedCategory.location,
+    });
+
+    const firstChunk = articlesToUpdate.slice(0, CHUNK_SIZE - 1);
+    firstChunk.forEach((article: Article) => {
+      const articleRef = doc(this.firestore, 'Users/' + this.queryUser + '/Articles/' + article.id);
+      firstBatch.update(articleRef, {
+        category: article.category,
+      });
+    });
+    await firstBatch.commit();
+    console.log('aantal updates first batch: ' + firstChunk.length);
+
+    // 2. Vervolg-batches: de rest van de categorieën in blokken van 500
+    const remainingArticles = articlesToUpdate.slice(CHUNK_SIZE - 1);
+    for (let i = 0; i < remainingArticles.length; i += CHUNK_SIZE) {
+      const nextChunk = remainingArticles.slice(i, i + CHUNK_SIZE);
+      const nextBatch = writeBatch(firestore);
+
+      nextChunk.forEach((article: Article) => {
+        const articleRef = doc(this.firestore, 'Users/' + this.queryUser + '/Articles/' + article.id);
+        nextBatch.update(articleRef, {
+          category: article.category,
+        });
+      });
+      await nextBatch.commit();
+      console.log('aantal updates next batch(s): ' + nextChunk.length);
+    }
+    this.articles.set(this.sortArticles(this.articles()));
   }
 }

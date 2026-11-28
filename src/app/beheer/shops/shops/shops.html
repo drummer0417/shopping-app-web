@@ -1,1 +1,20 @@
-<p>shops works!</p>
+<body>
+  <div class="page-layout">
+    <header>
+      <div class="container">
+        <mat-icon class="add-icon" (click)="addShop()">add_circle_outline</mat-icon>
+      </div>
+      <hr />
+    </header>
+    <main>
+      <div class="items">
+        <p>
+          @for (shop of allShops(); track shop.id) {
+            <app-shop-detail [shop]="shop" />
+            <br />
+          }
+        </p>
+      </div>
+    </main>
+  </div>
+</body>

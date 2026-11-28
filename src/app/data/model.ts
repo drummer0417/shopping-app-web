@@ -32,7 +32,3 @@ export interface OrderedArticle {
   numberOrdered: number;
   picked: boolean;
 }
-
-export interface ShoppingListItem {
-  description: string;
-}

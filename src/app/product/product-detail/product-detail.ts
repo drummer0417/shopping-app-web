@@ -34,7 +34,7 @@ export class ProductItem {
     dialogRef.afterClosed().subscribe((result: { action: string; article: Article }) => {
       if (result.action === 'save') {
         this.dataService.updateArticle(result.article);
-        this.snackBar.open('Product gewijzigd', '', { duration: 5000 });
+        this.snackBar.open(result.article.description + ' gewijzigd', '', { duration: 5000 });
       } else if (result.action === 'delete') {
         this.dataService.deleteArticle(result.article.id);
         this.snackBar.open(result.article.description + ' verwijderd', '', { duration: 5000 });

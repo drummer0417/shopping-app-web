@@ -1,48 +1,48 @@
 <mat-sidenav-container class="sidenav-container">
   <mat-sidenav class="mainnav" mode="over" #mainnav closed>
-    <mat-toolbar class="toolbar">
-      <span>Menu</span>
-    </mat-toolbar>
-    <mat-nav-list class="nav-top" role="list">
-      <mat-list-item>
-        <mat-icon matListItemIcon>home</mat-icon>
-        <a (click)="mainnav.close()" matListItemTitle routerLink="/home">Home</a>
-      </mat-list-item>
-      <mat-list-item>
-        <mat-icon matListItemIcon>inventory</mat-icon>
-        <a (click)="mainnav.close()" matListItemTitle routerLink="/producten">Producten</a>
-      </mat-list-item>
-      <mat-list-item>
-        <mat-icon matListItemIcon>list_alt</mat-icon>
-        <a (click)="mainnav.close()" matListItemTitle routerLink="/boodschappenlijst">Lijstje maken</a>
-      </mat-list-item>
-      <mat-list-item>
-        <mat-icon matListItemIcon>shopping_cart</mat-icon>
-        <a (click)="mainnav.close()" matListItemTitle routerLink="/in-winkel">In de winkel</a>
-      </mat-list-item>
-      <mat-list-item>
-        <mat-icon matListItemIcon>local_convenience_store</mat-icon>
-        <a (click)="mainnav.close()" matListItemTitle routerLink="/winkels">Winkels</a>
-      </mat-list-item>
-      <mat-list-item>
-        <mat-icon matListItemIcon>category</mat-icon>
-        <a (click)="mainnav.close()" matListItemTitle routerLink="/categories">Categorieën</a>
-      </mat-list-item>
-      <mat-list-item>
-        <mat-icon matListItemIcon>download</mat-icon>
-        <a (click)="mainnav.close()" matListItemTitle routerLink="/download">Download</a>
-      </mat-list-item>
-      <mat-list-item>
-        <mat-icon matListItemIcon>logout</mat-icon>
-        <a (click)="mainnav.close()" matListItemTitle routerLink="/logoff">Afmelden</a>
-      </mat-list-item>
-    </mat-nav-list>
+    <div class="sidenav-wrapper">
+      <mat-toolbar class="toolbar"> <span>Menu</span> </mat-toolbar>0
+      <mat-nav-list class="nav-top" role="list">
+        <a mat-list-item routerLink="/home" (click)="mainnav.close()">
+          <mat-icon matListItemIcon>home</mat-icon>
+          <span matListItemTitle>Home</span>
+        </a>
+        <a mat-list-item routerLink="/producten" (click)="mainnav.close()">
+          <mat-icon matListItemIcon>inventory</mat-icon>
+          <span matListItemTitle>Producten</span>
+        </a>
+        <a mat-list-item routerLink="/boodschappenlijst" (click)="mainnav.close()">
+          <mat-icon matListItemIcon>list_alt</mat-icon>
+          <span matListItemTitle>Lijstje maken</span>
+        </a>
+        <a mat-list-item routerLink="/in-winkel" (click)="mainnav.close()">
+          <mat-icon matListItemIcon>shopping_cart</mat-icon>
+          <span matListItemTitle>In de winkel</span>
+        </a>
+        <a mat-list-item routerLink="/categorien" (click)="mainnav.close()">
+          <mat-icon matListItemIcon>category</mat-icon>
+          <span matListItemTitle>Categorieën</span>
+        </a>
+        <a mat-list-item routerLink="/winkels" (click)="mainnav.close()">
+          <mat-icon matListItemIcon>local_convenience_store</mat-icon>
+          <span matListItemTitle>Winkels</span>
+        </a>
+        <a mat-list-item routerLink="/download" (click)="mainnav.close()">
+          <mat-icon matListItemIcon>download</mat-icon>
+          <span matListItemTitle>Download</span>
+        </a>
+        <a mat-list-item routerLink="/logoff" (click)="mainnav.close()">
+          <mat-icon matListItemIcon>logout</mat-icon>
+          <span matListItemTitle>Afmelden</span>
+        </a>
+      </mat-nav-list>
+      <div class="version">{{ version }}</div>
+    </div>
   </mat-sidenav>
   <mat-sidenav class="sidenav-right" #setting closed position="end">
     <mat-toolbar class="toolbar">
       <span>Instellingen</span>
     </mat-toolbar>
-
     <mat-list class="nav-top" role="list">
       <mat-list-item class="setting-list-item" role="listitem">
         <h4 matListItemTitle>Sorteervolgorde</h4>
@@ -51,10 +51,11 @@
             <mat-label>Sorteervolgorde</mat-label>
             <mat-select [(ngModel)]="sortsequence" (selectionChange)="dataService.setSortSequence($event.value)">
               <mat-option value="LOCATIE">Locatie</mat-option>
-              <mat-option value="WINKEL-AZ">Winkel A-Z</mat-option>
-              <mat-option value="WINKEL-ZA">Winkel Z-A</mat-option>
+              <mat-option value="CATEGORIE">Categorie</mat-option>
               <mat-option value="DATUM-NO">Datum: nieuw - oud</mat-option>
               <mat-option value="DATUM-ON">Datum: oud - nieuw</mat-option>
+              <mat-option value="WINKEL-AZ">Winkel A-Z</mat-option>
+              <mat-option value="WINKEL-ZA">Winkel Z-A</mat-option>
             </mat-select>
           </mat-form-field>
         </div>
@@ -78,12 +79,13 @@
   </mat-sidenav>
   <section>
     <mat-toolbar class="toolbar">
-      <button matMiniFab (click)="mainnav.toggle()">
+      <button matMiniFab (click)="mainnav.toggle()" [disabled]="!isLoggedIn()">
+        <!-- <button matMiniFab (click)="mainnav.toggle()"> -->
         <mat-icon>menu</mat-icon>
       </button>
       <span class="toolbar-title">{{ breadcrumb }}</span>
       <span class="spacer"></span>
-      <button matMiniFab (click)="setting.toggle()">
+      <button matMiniFab (click)="setting.toggle()" [disabled]="!isLoggedIn()">
         <mat-icon>tune</mat-icon>
       </button>
     </mat-toolbar>

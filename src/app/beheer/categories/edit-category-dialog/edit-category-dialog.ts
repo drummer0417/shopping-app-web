@@ -1,11 +1,6 @@
 import { Component, Inject, inject } from '@angular/core';
 import { ConfirmationDialog } from '../../../confirmation-dialog/confirmation-dialog';
-import {
-  MAT_DIALOG_DATA,
-  MatDialog,
-  MatDialogModule,
-  MatDialogRef,
-} from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { DataService } from '../../../data/data.service';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Category } from '../../../data/model';
@@ -53,8 +48,7 @@ export class EditCategoryDialog {
   onSave() {
     const category: Category = this.form.value;
     if (this.data.title.startsWith('Toevoegen') && this.dataService.categoryExists(category)) {
-      this.errorMessage =
-        'Categorie met deze naam en/of locatie bestaat al. Kies andere naam of locatie.';
+      this.errorMessage = 'Categorie met deze naam en/of locatie bestaat al. Kies andere naam of locatie.';
     } else {
       this.dialogRef.close({ action: 'save', category: this.form.value });
     }

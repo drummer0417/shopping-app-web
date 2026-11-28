@@ -12,10 +12,10 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 })
 export class Logoff implements OnInit {
   authService = inject(AuthService);
-  
-  ngOnInit(): void {
-    if (this.authService.isLoggedIn())
-    this.authService.logoff();
-  }
 
+  ngOnInit(): void {
+    this.authService.logoff();
+    console.log('this.authService.isLoggedIn()');
+    console.log(this.authService.isLoggedIn());
+  }
 }

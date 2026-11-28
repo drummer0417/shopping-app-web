@@ -1,5 +1,12 @@
 @use '@angular/material' as mat;
 
+:host {
+    display: block;
+    width: 70%;
+    margin: 0 auto;
+    /* Zorgt voor horizontale centrering */
+}
+
 .toolbar {
     @include mat.toolbar-overrides((container-background-color: var(--mat-sys-primary),
             container-text-color: var(--mat-sys-on-primary),
@@ -22,6 +29,12 @@
         @include mat.sidenav-overrides((container-shape: 0px,
             ));
     }
+}
+
+.sidenav-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
 }
 
 .setting-list-item {
@@ -52,4 +65,10 @@
 
 a[matListItemTitle] {
     text-decoration: none;
+}
+
+.version {
+    margin-top: auto;
+    padding: 16px;
+    text-align: center;
 }

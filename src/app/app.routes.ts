@@ -10,6 +10,7 @@ import { PageNotFound } from './page-not-found/page-not-found';
 import { Producten } from './product/producten/producten';
 import { Download } from './download/download';
 import { Categories } from './beheer/categories/categories/categories';
+import { Shops } from './beheer/shops/shops/shops';
 
 export const routes: Routes = [
   { path: '', component: App, canActivate: [authGuard] },
@@ -35,10 +36,16 @@ export const routes: Routes = [
     data: { breadcrumb: 'In de winkel' },
   },
   {
-    path: 'categories',
+    path: 'categorien',
     component: Categories,
     canActivate: [authGuard],
     data: { breadcrumb: 'Categorieën' },
+  },
+  {
+    path: 'winkels',
+    component: Shops,
+    canActivate: [authGuard],
+    data: { breadcrumb: 'Winkels' },
   },
   {
     path: 'download',

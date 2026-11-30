@@ -2,9 +2,16 @@
 @use '@angular/material' as mat;
 @use 'theme-colors' as theme;
 
+:root {
+  @include mat.form-field-overrides((filled-container-color: var(---mat-sys-background),
+      filled-disabled-container-color: #251414,
+    ));
+}
+
 html {
   color-scheme: light;
-  @include mat.theme((color: theme.$primary-palette))
+  // @include mat.theme((color: theme.$primary-palette))
+  @include mat.theme((color: mat.$azure-palette))
 }
 
 html, body {
@@ -23,8 +30,19 @@ body {
   margin-top: 80px;
 }
 
+mat-input {
+  background-color: var(mat-sys-error);
+  // background-color: var(mat-sys-primary-fixed-dim);
+}
+
 .error-snackbar {
   @include mat.snack-bar-overrides((container-color: #f44336,
+      supporting-text-color: #ffffff,
+      button-color: #ffffff));
+}
+
+.confirm-snackbar {
+  @include mat.snack-bar-overrides((container-color: #8acef3,
       supporting-text-color: #ffffff,
       button-color: #ffffff));
 }

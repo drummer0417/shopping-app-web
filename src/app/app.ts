@@ -41,7 +41,7 @@ import { AuthService } from './auth/auth.service';
   styleUrl: './app.scss',
 })
 export class App {
-  version = '2.0.14';
+  version = '2.0.15';
   breadcrumb = 'Home';
   selectedColor: 'green' | 'red' | 'blue' = 'green'; // default
   selectedMode: 'light' | 'dark' = 'light';

@@ -342,10 +342,13 @@ export class DataService {
   async addArticle(newArticle: Article) {
     newArticle.description = this.toUppercase(newArticle.description);
     newArticle.brand = this.toUppercase(newArticle.brand);
+    newArticle.uom = this.toUppercase(newArticle.uom);
     newArticle.dateModified = new Timestamp(new Date().getTime() / 1000, 0);
     newArticle.ordered = 0;
     newArticle.picked = false;
     delete newArticle.id;
+    console.log('addArticle');
+    console.log(newArticle);
 
     try {
       const colRef = collection(this.firestore, 'Users/' + this.queryUser + '/Articles/');
@@ -365,6 +368,7 @@ export class DataService {
     try {
       updatedArticle.description = this.toUppercase(updatedArticle.description);
       updatedArticle.brand = this.toUppercase(updatedArticle.brand);
+      updatedArticle.uom = this.toUppercase(updatedArticle.uom);
       updatedArticle.dateModified = new Timestamp(new Date().getTime() / 1000, 0);
 
       const docRef = doc(this.firestore, 'Users/' + this.queryUser + '/Articles/' + updatedArticle.id);

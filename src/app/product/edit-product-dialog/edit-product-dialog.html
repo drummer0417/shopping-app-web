@@ -46,13 +46,7 @@
 
       <mat-form-field>
         <mat-label>Opmerking</mat-label>
-        <textarea
-          cdkTextareaAutosize
-          matInput
-          maxLength="200"
-          #note
-          formControlName="note"
-        ></textarea>
+        <textarea cdkTextareaAutosize matInput maxLength="200" #note formControlName="note"></textarea>
         <mat-hint align="end">{{ note.value.length }} / 200</mat-hint>
       </mat-form-field>
     </div>
@@ -72,12 +66,7 @@
       <button mat-mini-fab (click)="onCancel()" class="btn-cancel" matTooltip="Annuleren">
         <mat-icon>cancel</mat-icon>
       </button>
-      <button
-        matMiniFab
-        color="primary"
-        (click)="onSave()"
-        matTooltip="Opslaan"
-        [disabled]="form.invalid">
+      <button matMiniFab color="primary" (click)="onSave()" matTooltip="Opslaan" [disabled]="form.invalid">
         <mat-icon>save</mat-icon>
       </button>
     </div>

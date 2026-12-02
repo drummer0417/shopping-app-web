@@ -38,6 +38,7 @@ export class Shops {
         this.dataservice.addShop(result.shop);
         this.snackBar.open('winkel "' + result.shop.name + '" toegevoegd', '', {
           duration: 5000,
+          panelClass: ['confirm-snackbar'],
         });
       }
     });

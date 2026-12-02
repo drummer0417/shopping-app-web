@@ -4,18 +4,50 @@
 
 :root {
   @include mat.form-field-overrides((filled-container-color: var(---mat-sys-background),
-      filled-disabled-container-color: #251414,
+      // filled-disabled-container-color: #251414,
+
     ));
+  --mat-sys-on-surface: var(--mat-sys-primary);
+  --mat-sys-on-surface-variant: var(--mat-sys-primary);
+
+
+  @include mat.list-overrides((list-item-label-text-color: var(--mat-sys-primary),
+      list-item-hover-label-text-color: var(--mat-sys-primary),
+      list-item-focus-label-text-color: var(--mat-sys-primary),
+      list-item-leading-icon-color: var(--mat-sys-primary),
+      list-item-hover-leading-icon-color: var(--mat-sys-primary),
+      list-item-trailing-icon-color: var(--mat-sys-primary),
+    ));
+
+
+  @include mat.form-field-overrides((outlined-outline-color: var(--mat-sys-primary), // Standaard randkleur
+      outlined-hover-outline-color: var(--mat-sys-primary), // Randkleur bij hover
+      outlined-focus-outline-color: var(--mat-sys-primary), // Randkleur bij focus
+    ))
 }
 
 html {
   color-scheme: light;
   // @include mat.theme((color: theme.$primary-palette))
+  // @include mat.theme((color: mat.$spring-green-palette))
   @include mat.theme((color: mat.$azure-palette))
 }
 
 html, body {
   height: 100%;
+
+  .mat-typography,
+  p,
+  span,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--mat-sys-primary);
+  }
+
   /* Voorkomt pull-to-refresh  */
   overscroll-behavior-y: none;
 }
@@ -23,6 +55,12 @@ html, body {
 body {
   margin: 0;
   font-family: Roboto, "Helvetica Neue", sans-serif;
+
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--mat-sys-primary);
 }
 
 .page {
@@ -36,13 +74,13 @@ mat-input {
 }
 
 .error-snackbar {
-  @include mat.snack-bar-overrides((container-color: #f44336,
-      supporting-text-color: #ffffff,
-      button-color: #ffffff));
+  @include mat.snack-bar-overrides((container-color: var(--mat-sys-error),
+      supporting-text-color: var(mat-sys-on-error),
+      button-color: mat-sys-on-error));
 }
 
 .confirm-snackbar {
-  @include mat.snack-bar-overrides((container-color: #8acef3,
-      supporting-text-color: #ffffff,
-      button-color: #ffffff));
+  @include mat.snack-bar-overrides((container-color: var(--mat-sys-primary),
+      supporting-text-color: var(mat-sys-on-primary),
+      button-color: var(mat-sys-on-primary)));
 }

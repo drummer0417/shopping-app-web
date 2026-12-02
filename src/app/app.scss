@@ -4,25 +4,25 @@
     display: block;
     width: 70%;
     margin: 0 auto;
-
-    @include mat.list-overrides((list-item-label-text-color: var(--mat-sys-primary),
-            list-item-hover-label-text-color: var(--mat-sys-primary),
-            list-item-focus-label-text-color: var(--mat-sys-primary),
-            list-item-leading-icon-color: var(--mat-sys-primary),
-            list-item-hover-leading-icon-color: var(--mat-sys-primary),
-            list-item-trailing-icon-color: var(--mat-sys-primary),
-        ));
 }
+
+
 
 .toolbar {
     @include mat.toolbar-overrides((container-background-color: var(--mat-sys-primary),
             container-text-color: var(--mat-sys-on-primary),
         ));
     position: fixed;
+
+    span {
+        color: var(--mat-sys-on-primary);
+    }
 }
+
 
 .toolbar-title {
     margin-left: 1rem;
+    color: var(--mat-sys-on-primary)
 }
 
 .sidenav-container {
@@ -34,7 +34,8 @@
 
     mat-sidenav {
         @include mat.sidenav-overrides((container-shape: 0px,
-                container-background-color: var(--mat-sys-primary-fixed),
+                // container-background-color: var(--mat-sys-tertiary-fixed-dim),
+                container-background-color: var(--mat-sys-secondary-container),
                 container-text-color: var(--mat-sys-on-primary),
             ));
     }
@@ -47,7 +48,7 @@
 }
 
 .setting-list-item {
-    @include mat.list-overrides((list-item-two-line-container-height: 120px,
+    @include mat.list-overrides((list-item-two-line-container-height: 100px,
         ));
 }
 
@@ -74,10 +75,6 @@
 
 a[matListItemTitle] {
     text-decoration: none;
-}
-
-matListItem {
-    color: var(--mat-sys-primary)
 }
 
 .version {

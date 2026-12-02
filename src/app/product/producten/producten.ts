@@ -13,15 +13,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatInputModule } from '@angular/material/input';
 
 @Component({
-  imports: [
-    ProductItem,
-    ReactiveFormsModule,
-    RouterModule,
-    MatIconModule,
-    MatInputModule,
-    MatCardModule,
-    MatTableModule,
-  ],
+  imports: [ProductItem, ReactiveFormsModule, RouterModule, MatIconModule, MatInputModule, MatCardModule, MatTableModule],
   selector: 'app-producten',
   styleUrl: './producten.scss',
   templateUrl: './producten.html',
@@ -42,9 +34,7 @@ export class Producten implements OnInit {
       return articles;
     }
     return articles.filter(
-      (article) =>
-        article.description?.toUpperCase().includes(search) ||
-        article.brand?.toUpperCase().includes(search),
+      (article) => article.description?.toUpperCase().includes(search) || article.brand?.toUpperCase().includes(search),
     );
   });
 
@@ -75,7 +65,7 @@ export class Producten implements OnInit {
     dialogRef.afterClosed().subscribe((result: { action: string; article: Article }) => {
       if (result.action === 'save') {
         this.dataService.addArticle(result.article);
-        this.snackBar.open(result.article.description + ' toegevoegd', '', { duration: 5000 });
+        this.snackBar.open(result.article.description + ' toegevoegd', '', { duration: 5000, panelClass: ['confirm-snackbar'] });
       }
     });
   }

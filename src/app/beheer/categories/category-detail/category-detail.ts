@@ -33,11 +33,13 @@ export class CategorieDetail {
         this.dataService.updateCategory(result.category);
         this.snackBar.open('Categorie "' + result.category.description + '" gewijzigd', '', {
           duration: 5000,
+          panelClass: ['confirm-snackbar'],
         });
       } else if (result.action === 'delete') {
         this.dataService.deleteCategory(result.category.id);
         this.snackBar.open('Categorie "' + result.category.description + "'" + ' verwijderd', '', {
           duration: 5000,
+          panelClass: ['confirm-snackbar'],
         });
       }
     });

@@ -36,6 +36,7 @@ export class Categories {
         this.dataservice.addCategory(result.category);
         this.snackBar.open('Categorie "' + result.category.description + '" toegevoegd', '', {
           duration: 5000,
+          panelClass: ['confirm-snackbar'],
         });
       }
     });

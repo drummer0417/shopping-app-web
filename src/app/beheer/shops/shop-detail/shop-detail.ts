@@ -33,11 +33,13 @@ export class ShopDetail {
         this.dataService.updateShop(result.shop);
         this.snackBar.open('Winkel "' + result.shop.name + '" gewijzigd', '', {
           duration: 5000,
+          panelClass: ['confirm-snackbar'],
         });
       } else if (result.action === 'delete') {
         this.dataService.deleteShop(result.shop.id);
         this.snackBar.open('Winkel "' + result.shop.name + "'" + ' verwijderd', '', {
           duration: 5000,
+          panelClass: ['confirm-snackbar'],
         });
       }
     });
